@@ -275,7 +275,7 @@ def showPayload(pattern,length):
 	print "Host: " + globalvars.host
 	print "Port: " + str(globalvars.port)
 	print "Type: " + globalvars.plugin_use
-	print "Connection refused at: " + globalvars.pattern_flavour + '( ' + str(0) + ' )'
+	print "Connection refused at: " + globalvars.pattern_flavour + '( ' + str(length) + ' )'
 	print "\nPayload:\n========\n"
 	if length > 64:
 		print pattern[:61] + '...'
