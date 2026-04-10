@@ -158,7 +158,7 @@ def sendDataTCP(sock,pattern,length,close):
 		time.sleep(globalvars.timeout)
 		sock.settimeout(globalvars.timeout)
 		pattern = pattern + "\r\n"
-		sock.send(pattern)
+		sock.sendall(pattern)
 		sock.recv(4096)
 		if close == 1:
 			sock.close()
@@ -236,7 +236,9 @@ def sendDataUDP(sock,pattern,spattern,length,close):
 def sendCredential(sock,command,login):
 	try:
 		data = str(command) + " " + str(login) + "\r\n"
-		sock.send(data)
+		sock.sendall(data)
+	except socket.error:
+		exitProgram(5)
 	except:
 		exitProgram(5)
 
